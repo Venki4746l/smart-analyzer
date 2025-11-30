@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M12 2L15 8H9L12 2Z" fill="#4F46E5" />
+            <circle cx="12" cy="15" r="6" fill="#6366F1" />
+          </svg>
+          <h1>Smart Task Analyzer</h1>
+        </div>
+        <p class="subtitle">
+          Decide what to work on first — prioritized by urgency, impact, effort,
+          and dependencies.
+        </p>
+      </header>
+
+      <main class="grid">
+        <aside class="panel">
+          <div class="panel-section">
+            <label for="strategy" class="label">Sorting Strategy</label>
+            <select id="strategy" class="control">
+              <option value="smart_balance">Smart Balance</option>
+              <option value="fastest_wins">Fastest Wins</option>
+              <option value="high_impact">High Impact</option>
+              <option value="deadline_driven">Deadline Driven</option>
+            </select>
+          </div>
+
+          <div class="panel-section">
+            <label for="taskInput" class="label"
+              >Paste JSON array of tasks</label
+            >
+            <textarea
+              id="taskInput"
+              class="task-input"
+              placeholder='[{ "title": "Fix bug", "due_date": "2025-12-01", "estimated_hours": 2, "importance": 8 }]'
+            ></textarea>
+            <div class="row">
+              <button id="analyzeBtn" class="btn primary">Analyze</button>
+              <button id="suggestBtn" class="btn">Suggest Top 3</button>
+            </div>
+            <small class="hint"
+              >Tip: include an `id` field for stable dependency matching.</small
+            >
+          </div>
+        </aside>
+
+        <section class="results">
+          <div class="results-header">
+            <h2>Results</h2>
+            <div id="status" class="status">Ready</div>
+          </div>
+          <div id="results" class="results-list"></div>
+          <div id="empty" class="empty">
+            No results yet — paste tasks and click Analyze.
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
